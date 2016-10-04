@@ -1,11 +1,17 @@
-**actualizarBaseDeDatos.sh**
+# Todos Los Scripts Se Encuentran en el directorio /scripts/environment
 
-Script que simplifica el proceso para actualizar la base de datos, este script recibe un script de base datos como entrada y lo ejecuta en la base de datos _pasantiasnuevo_
+**setupEnv.sh**
+
+Instala las dependencias necesarias para poder correr la aplicacion, crea la base de datos y su usuario
+
+**dumpData.sh.**
+
+Guarda toda la estructura y la data de la base de datos SPE en un script SQL
 
 **cleanDb.sh**
 
 Script que borra de manera rápida la base de datos interna de web2py, que al cambiarse de rama puede causar conflictos
 
-**reiniciarWeb2py.sh** (Solo servidor)
+**loadData.sh**
 
-Script utilizado para limpiar la base de datos y reiniciar web2py en el servidor de la universidad
+Restaura la base de datos a un estado anterior cargando un dump hecho anteriormente (alternativamente se puede usar para cargar scripts con solo Inserts)
