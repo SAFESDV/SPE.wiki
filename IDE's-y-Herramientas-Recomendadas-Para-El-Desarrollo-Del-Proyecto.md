@@ -1,6 +1,6 @@
 **HeidiSQL**
 
-Manejador de base de datos para windows (puede usarse en linux con wine) sumamente intuitivo, rapido y con muchos menor errores que workbench
+Manejador de base de datos (MySQL,MariaSQL,SQLServer) para windows (puede usarse en linux con wine) sumamente intuitivo, rapido y con muchos menor errores que workbench
 
 **PyCharm**
 
