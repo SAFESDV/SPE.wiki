@@ -44,4 +44,12 @@ En el caso de un query con inner join, cada elemento del query tendra un atribut
 
 **Actualizando Un Objeto que ya tenemos en nuestro controlador**
 
-Si Ya tenemos 
+Si Ya tenemos el objeto en una variable, podemos actualizarlo en base de datos directamente con update_record
+
+    tutor.update_record(comfirmado_Por_Empresa=1)
+
+**Eliminando Un Objeto que ya tenemos en nuestro controlador**
+
+Del mismo modo podemos borrarlo de la base de datos con delete_record
+
+    tutor.delete_record(comfirmado_Por_Empresa=1)
