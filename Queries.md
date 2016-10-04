@@ -6,9 +6,35 @@ Los queries son objetos de por si, para obtener datos de ellos luego hay que apl
 
 EJ:
 
+**Insertando Un Valor A La Base De Datos**
 
+    # El Valor de result es el id del objeto insertado
+    result = db.auth_user.insert(
+                first_name=request.vars.nombre,
+                password=db.auth_user.password.validate(request.vars.password)[0],
+                email=request.vars.correo,
+            )
 
-    # Query Con Inner Join (operador &)
+**Query Sencillo**
+
+    query=(db.person.id==id)
+
+**Contando Valores en base datos**
+
+    db(query).count()
+
+**Borrando valores en la base de datos**
+
+    db(query).delete()
+
+**Actualizando Valores en la base de datos**
+
+    db(query).update(name='Max')
+
+    rows = db(query).select(orderby=db.person.name)
+
+**Query Con Inner Join (operador &)**
+
     pasantias=db((db.UsuarioExterno.correo==correo) & (db.Tutor_Industrial.usuario==db.UsuarioExterno.id)
                  & (db.Pasantia.tutor_industrial == db.Tutor_Industrial.id) & (db.Etapa.id == db.Pasantia.etapa))
 
@@ -16,3 +42,6 @@ En el caso de un query con inner join, cada elemento del query tendra un atribut
 
     pasantia.UsuarioExterno, pasantia.Tutor_Industrial, pasantia.Etapa
 
+**Actualizando Un Objeto que ya tenemos en nuestro controlador**
+
+Si Ya tenemos 
