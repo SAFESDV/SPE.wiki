@@ -1,3 +1,5 @@
+0) OPCION RAPIDA PARA LINUX: Correr el script setupEnv.sh, si este metodo no le funciona siga el resto de las instrucciones
+
 1) Clonar el repositorio
 
 2) Instalar las siguientes dependencias:
@@ -12,18 +14,24 @@
 
      pip install wheel
 
+     sudo apt-get -y install mysql-client-5.6 mysql-client-core-5.6 mysql-common-5.6 mysql-server-5.6 mysql-server-core-5.6
+
 3) Corremos el script cleanDb.sh para limpiar las bases de datos auth de web2py, o borramos el contenido de las carpetas databases dentro del directorio de SPE y de Empresas
 
 4) Activamos un servidor local de MySQL
 
-     Nota: El servidor deberá estar configurado para correr en el puerto 3306 y con clave y usuario root:root
+     Nota: El servidor deberá estar configurado para correr en el puerto 3306 y con clave y usuario root:root, al instalarlo por consola deberia estar siempre activo, pero se puede activar haciendo uso de la siguiente instruccion: 
 
-5) Ejecutamos los scripts de SQL ubicados en la carpeta data-bases en el directorio raiz del repositorio
+    sudo service mysql start
 
-     SPE-DataBases.sql: para construir la base de datos
+    sudo service mysql stop (para detenerlo)
 
-     usuarioSPE.sql: crea el usuario de MySQL para usar la aplicacion
+5) Ejecutamos en nuestro terminal las siguientes instrucciones
 
-     basededatos_ejemplo.sql: para agregar datos necesarios para rellenar los formularios
+     mysql -uroot -proot <<MYSQL_SCRIPT
+     CREATE DATABASE SPE;
+     GRANT ALL PRIVILEGES ON SPE.* TO 'speclient'@'localhost' IDENTIFIED BY 'spe2016';
+     FLUSH PRIVILEGES;
+     MYSQL_SCRIPT
 
 6) Ejecutamos el comando python web2py.py en nuestra consola
