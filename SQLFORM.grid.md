@@ -1,5 +1,57 @@
 Otra herramienta que nos ofrece web2py ya de paquete es el SQLFORM.grid, esta funcionalidad nos puede construir una tabla en la que cual se renderizacion los resultados de un query de manera ordenada y paginada. Ademas de esto trae muchas funcionalidades por defecto que podemos activar, modificar o desactivar a nuestra preferencia.
 
+Aqui explicare brevemente algunas opciones importantes de este grid como: 
+
+form = SQLFORM.grid(, =fields, =headers, =default_sort_order,
+                =64, =25,=False,
+                links=,csv=False,=db.Tutor_Industrial.id)
+
+**query**
+
+Se trata de la busqueda que efectuara el grid cuando sea renderizado, debe ser un query sin haber hecho select(), algo como db((db.UsuarioExterno.id==db.Tutor_Industrial.usuario))
+
+**fields**
+
+Son los campos del objeto resultante en el query que van a estar incluidos en el grid
+
+**headers**
+
+Es la lista de los nombres que apareceran al tope de cada columna de la tabla
+
+**orderby**
+
+Indica el atributo con el cual se va a ordenar las filas
+
+**create,deletable,editable,details**
+
+Indican si las funcionalidades pre-hechas de creación,eliminación, edición y detalle del grid estarán habilitadas. Estas utilizan el mismo CRUD de SQLFORM, el cual asumo que el query del grid solo se hace en un mismo modelo (o tabla), en la mayoría de las situación no es así pero podemos vincular nuestros propios métodos en el atributo link
+
+**maxtextlength**
+
+Indica el tamaño maximo del texto a aparecer en la tabla
+
+**paginate**
+
+Indica cuantos elementos puede haber en cada pagina del grid
+
+**links**
+
+Es una list de objetos de tipo url que apareceran en cada fila del grid, suelen estar asociados a funcionalidades como "ver detalle","eliminar",etc. Esto funciona ya que se pueden dar los atributos del objeto en esa fila para la funcion.
+
+Ahora veremos un ejemplo de un elemento de link, en este ejemplo si el atributo de comfirmado_Por_Empresa del
+objeto (nota que colocan row.Tutor_Industrial, esto se deberia a que se hizo un query con joins) es 0, entonces el link se muestra en el grid, de lo contrario no se muestra
+
+Ejemplo: 
+
+    comfirmarTutor = lambda row: A('Comfirmar', _href=URL(c='Empresa', f='comfirmarTutor',args=[row.Tutor_Industrial.id])) if row.Tutor_Industrial.comfirmado_Por_Empresa == 0 else None
+
+**csv**
+
+Indica si estara habilitado la funcionalidad de exportacion a csv,xml y otros formatos del contenido de la tabla.
+
+**field_id**
+
+Indica que campo del objeto se utilizara como el id de cada fila de la tabla, normalmente es deseable colocarle el id del objeto principal que se esta buscando, en el caso del ejemplo de abajo seria los tutores industriales.
 
 Ejemplo:
 
@@ -19,8 +71,6 @@ Ejemplo:
             'Tutor_Industrial.apellido':'Apellido',
             'Tutor_Industrial.comfirmado_Por_Empresa': 'Comfirmado' }
 
-    verPerfil=lambda row: A('Ver Perfil', _href=URL(c='Empresa', f='verPerfilTutor',args=[row.Tutor_Industrial.id]))
-
     comfirmarTutor = lambda row: A('Comfirmar', _href=URL(c='Empresa', f='comfirmarTutor',args=[row.Tutor_Industrial.id])) if row.Tutor_Industrial.comfirmado_Por_Empresa == 0 else None
 
 
@@ -28,7 +78,7 @@ Ejemplo:
     default_sort_order=[db.UsuarioExterno.nombre]
 
 
-    links = [verPerfil,comfirmarTutor]
+    links = [comfirmarTutor]
 
     #Creating the grid object
     form = SQLFORM.grid(query=tutores, fields=fields, headers=headers, orderby=default_sort_order,
@@ -37,3 +87,7 @@ Ejemplo:
 
     response.view = 'Empresa/Consultar_Tutores.html'
     return locals()
+
+Para Colocar este grid en una vista es suficiente con colocar:
+
+    {{=form}}
