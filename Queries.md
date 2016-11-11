@@ -7,49 +7,52 @@ Los queries son objetos de por si, para obtener datos de ellos luego hay que apl
 EJ:
 
 **Insertando Un Valor A La Base De Datos**
-
-    # El Valor de result es el id del objeto insertado
-    result = db.auth_user.insert(
-                first_name=request.vars.nombre,
-                password=db.auth_user.password.validate(request.vars.password)[0],
-                email=request.vars.correo,
-            )
-
+```python
+# El Valor de result es el id del objeto insertado
+result = db.auth_user.insert(
+    first_name=request.vars.nombre,
+    password=db.auth_user.password.validate(request.vars.password)[0],
+    email=request.vars.correo)
+```
 **Query Sencillo**
-
-    query=(db.person.id==id)
-
+```python
+query=(db.person.id==id)
+```
 **Contando Valores en base datos**
-
-    db(query).count()
-
+```python
+db(query).count()
+```
 **Borrando valores en la base de datos**
-
-    db(query).delete()
-
+```python
+db(query).delete()
+```
 **Actualizando Valores en la base de datos**
-
-    db(query).update(name='Max')
-
-    rows = db(query).select(orderby=db.person.name)
+```python
+db(query).update(name='Max')
+```
+**Ordenando un query**
+```python
+rows = db(query).select(orderby=db.person.name)
+```
 
 **Query Con Inner Join (operador &)**
-
-    pasantias=db((db.UsuarioExterno.correo==correo) & (db.Tutor_Industrial.usuario==db.UsuarioExterno.id)
-                 & (db.Pasantia.tutor_industrial == db.Tutor_Industrial.id) & (db.Etapa.id == db.Pasantia.etapa))
-
+```python
+pasantias=db((db.UsuarioExterno.correo==correo) & (db.Tutor_Industrial.usuario==db.UsuarioExterno.id)
+         & (db.Pasantia.tutor_industrial == db.Tutor_Industrial.id) & (db.Etapa.id == db.Pasantia.etapa))
+```
 En el caso de un query con inner join, cada elemento del query tendra un atributo del tipo de cada tabla unida, en nuestro caso si obtenemos un objeto del query anterior tendriamos los siguientes atributos:
-
-    pasantia.UsuarioExterno, pasantia.Tutor_Industrial, pasantia.Etapa
-
+```python
+pasantia.UsuarioExterno, pasantia.Tutor_Industrial, pasantia.Etapa
+```
 **Actualizando Un Objeto que ya tenemos en nuestro controlador**
 
 Si Ya tenemos el objeto en una variable, podemos actualizarlo en base de datos directamente con update_record
-
-    tutor.update_record(comfirmado_Por_Empresa=1)
-
+```python
+tutor.update_record(comfirmado_Por_Empresa=1)
+```
 **Eliminando Un Objeto que ya tenemos en nuestro controlador**
 
 Del mismo modo podemos borrarlo de la base de datos con delete_record
-
-    tutor.delete_record(comfirmado_Por_Empresa=1)
+```python
+tutor.delete_record(comfirmado_Por_Empresa=1)
+```
