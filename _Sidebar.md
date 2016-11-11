@@ -10,4 +10,6 @@
     * [Enviar Argumentos A Los Controladores](https://github.com/cadena-si-usb/SPE/wiki/Enviar-Argumentos-A-Los-Controladores)  
     * [Queries](https://github.com/cadena-si-usb/SPE/wiki/Queries)
     * [SQLFORM](https://github.com/cadena-si-usb/SPE/wiki/SQLFORM)
+    * [SQLFORM.factory, mayor trabajo mayor flexibilidad](https://github.com/cadena-si-usb/SPE/wiki/SQLFORM.factory,-mayor-trabajo-mayor-flexibilidad)
+        * [Formularios de creacion actualizacion de multiples tablas](https://github.com/cadena-si-usb/SPE/wiki/Formularios-de-creacion-actualizacion-de-multiples-tablas)
     * [SQLFORM.grid](https://github.com/cadena-si-usb/SPE/wiki/SQLFORM.grid)
