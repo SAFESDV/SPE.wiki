@@ -1,15 +1,17 @@
 Otra herramienta que nos ofrece web2py ya de paquete es el SQLFORM.grid, esta funcionalidad nos puede construir una tabla en la que cual se renderizacion los resultados de un query de manera ordenada y paginada. Ademas de esto trae muchas funcionalidades por defecto que podemos activar, modificar o desactivar a nuestra preferencia.
 
 Aqui explicare brevemente algunas opciones importantes de este grid como: 
-
+```python
 form = SQLFORM.grid(, =fields, =headers, =default_sort_order,
                 =64, =25,=False,
                 links=,csv=False,=db.Tutor_Industrial.id)
-
+```
 **query**
 
-Se trata de la busqueda que efectuara el grid cuando sea renderizado, debe ser un query sin haber hecho select(), algo como db((db.UsuarioExterno.id==db.Tutor_Industrial.usuario))
-
+Se trata de la busqueda que efectuara el grid cuando sea renderizado, debe ser un query sin haber hecho select(), algo como 
+```python
+db((db.UsuarioExterno.id==db.Tutor_Industrial.usuario))
+```
 **fields**
 
 Son los campos del objeto resultante en el query que van a estar incluidos en el grid
@@ -42,9 +44,9 @@ Ahora veremos un ejemplo de un elemento de link, en este ejemplo si el atributo 
 objeto (nota que colocan row.Tutor_Industrial, esto se deberia a que se hizo un query con joins) es 0, entonces el link se muestra en el grid, de lo contrario no se muestra
 
 **Ejemplo De Un SQLFORM.grid:**
-
-    comfirmarTutor = lambda row: A('Comfirmar', _href=URL(c='Empresa', f='comfirmarTutor',args=[row.Tutor_Industrial.id])) if row.Tutor_Industrial.comfirmado_Por_Empresa == 0 else None
-
+```python
+comfirmarTutor = lambda row: A('Comfirmar', _href=URL(c='Empresa', f='comfirmarTutor',args=[row.Tutor_Industrial.id])) if row.Tutor_Industrial.comfirmado_Por_Empresa == 0 else None
+```
 **csv**
 
 Indica si estara habilitado la funcionalidad de exportacion a csv,xml y otros formatos del contenido de la tabla.
@@ -54,7 +56,7 @@ Indica si estara habilitado la funcionalidad de exportacion a csv,xml y otros fo
 Indica que campo del objeto se utilizara como el id de cada fila de la tabla, normalmente es deseable colocarle el id del objeto principal que se esta buscando, en el caso del ejemplo de abajo seria los tutores industriales.
 
 **Ejemplo:**
-
+```python
     # Buscamos el id de la empresa
     userId = auth.user.id
 
@@ -87,8 +89,11 @@ Indica que campo del objeto se utilizara como el id de cada fila de la tabla, no
 
     response.view = 'Empresa/Consultar_Tutores.html'
     return locals()
+```
+
 
 Para Colocar este grid en una vista es suficiente con colocar:
 
-
-    {{=form}}
+```python
+{{=form}}
+```
