@@ -41,7 +41,7 @@ Es una list de objetos de tipo url que apareceran en cada fila del grid, suelen 
 Ahora veremos un ejemplo de un elemento de link, en este ejemplo si el atributo de comfirmado_Por_Empresa del
 objeto (nota que colocan row.Tutor_Industrial, esto se deberia a que se hizo un query con joins) es 0, entonces el link se muestra en el grid, de lo contrario no se muestra
 
-Ejemplo: 
+**Ejemplo De Un SQLFORM.grid:**
 
     comfirmarTutor = lambda row: A('Comfirmar', _href=URL(c='Empresa', f='comfirmarTutor',args=[row.Tutor_Industrial.id])) if row.Tutor_Industrial.comfirmado_Por_Empresa == 0 else None
 
@@ -53,7 +53,7 @@ Indica si estara habilitado la funcionalidad de exportacion a csv,xml y otros fo
 
 Indica que campo del objeto se utilizara como el id de cada fila de la tabla, normalmente es deseable colocarle el id del objeto principal que se esta buscando, en el caso del ejemplo de abajo seria los tutores industriales.
 
-Ejemplo:
+**Ejemplo:**
 
     # Buscamos el id de la empresa
     userId = auth.user.id
@@ -89,5 +89,6 @@ Ejemplo:
     return locals()
 
 Para Colocar este grid en una vista es suficiente con colocar:
+
 
     {{=form}}
