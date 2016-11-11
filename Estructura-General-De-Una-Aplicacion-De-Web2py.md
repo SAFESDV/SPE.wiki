@@ -7,20 +7,20 @@ Aqui guardaremos las definiciones de las tablas que utilizaremos en nuestra base
 Tambien podemos guardar fixtures (Data que debe cargarse cada vez que se inicialice la base de datos), en general cada vez que web2py reciba un request a alguna pagina de la aplicacion, el correra todos los models para asegurar la integridad de los datos
 
 Un ejemplo de un model seria:
+```python
+db.define_table('Carrera',
+            Field('codigo','string',required=True, ondelete='CASCADE', notnull=True, label='Código'),
+            Field('nombre','string',required=True, requires=[IS_LENGTH(100)], label='Nombre'),
+            Field('duracion','string',required=True, requires=IS_IN_SET(['Larga','Corta']), label="Duración", notnull=True),
+            Field('coordinacion','reference Coordinacion', label="Coordinación", required=True),
+            format='%(codigo)s %(nombre)s'
+           )
 
-    db.define_table('Carrera',
-                Field('codigo','string',required=True, ondelete='CASCADE', notnull=True, label='Código'),
-                Field('nombre','string',required=True, requires=[IS_LENGTH(100)], label='Nombre'),
-                Field('duracion','string',required=True, requires=IS_IN_SET(['Larga','Corta']), label="Duración", notnull=True),
-                Field('coordinacion','reference Coordinacion', label="Coordinación", required=True),
-                format='%(codigo)s %(nombre)s'
-               )
-
-    db.Carrera.codigo.requires = [IS_LENGTH(4)
-        ,IS_NOT_EMPTY(error_message='Campo Obligatorio')
-        ,IS_NOT_IN_DB(db, 'Carrera.codigo',error_message=T('Carrera ya existe'))
-        ,IS_MATCH('[0-9]{4}',error_message=T('Solo se permiten numeros de cuatro digitos'))]
-
+db.Carrera.codigo.requires = [IS_LENGTH(4)
+    ,IS_NOT_EMPTY(error_message='Campo Obligatorio')
+    ,IS_NOT_IN_DB(db, 'Carrera.codigo',error_message=T('Carrera ya existe'))
+    ,IS_MATCH('[0-9]{4}',error_message=T('Solo se permiten numeros de cuatro digitos'))]
+```
 
 
 **Controllers**
@@ -35,12 +35,13 @@ Cuando colocamos en nuestro explorador http://127.0.0.1:8000/Empresas/Pasantia/v
 * 3 seria un argumento que recibe dicho controller, es opcional
 
 Un Ejemplo De Una funcion en un Controller Seria:
-
-    @auth.requires(auth.is_logged_in() and auth.has_membership(role='Tutor Industrial'))
-    def consultarPasantias():
+```python
+@auth.requires(auth.is_logged_in() and auth.has_membership(role='Tutor Industrial'))
+def consultarPasantias():
     correo = auth.user.email
     pasantias=db((db.UsuarioExterno.correo==correo) & (db.Tutor_Industrial.usuario==db.UsuarioExterno.id)
                  & (db.Pasantia.tutor_industrial == db.Tutor_Industrial.id) & (db.Etapa.id == db.Pasantia.etapa))
+
 
     #Define the fields to show on grid. Note: (you need to specify id field in fields section in 1.99.2
     # this is not required in later versions)
@@ -65,6 +66,8 @@ Un Ejemplo De Una funcion en un Controller Seria:
 
     response.view = 'Tutor_Industrial/Consultar_Pasantias.html'
     return locals()
+
+```
 
 Con response.view estamos definiendo la vista que se renderizara al ejecutar este controller
 Con return locals() estamos enviando todas las variables locales definidas en el controller a la vista definida
