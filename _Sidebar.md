@@ -9,4 +9,5 @@
     * [Decoradores, Añadiendo Condiciones A Una Funcion](https://github.com/cadena-si-usb/SPE/wiki/Decoradores,-A%C3%B1adiendo-Condiciones-A-Una-Funcion)
     * [Enviar Argumentos A Los Controladores](https://github.com/cadena-si-usb/SPE/wiki/Enviar-Argumentos-A-Los-Controladores)  
     * [Queries](https://github.com/cadena-si-usb/SPE/wiki/Queries)
+    * [SQLFORM](https://github.com/cadena-si-usb/SPE/wiki/SQLFORM)
     * [SQLFORM.grid](https://github.com/cadena-si-usb/SPE/wiki/SQLFORM.grid)
