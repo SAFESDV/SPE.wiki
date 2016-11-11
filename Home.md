@@ -1,5 +1,5 @@
-Manual Express De Web2py
+# Manual Express De Web2py
 
-Funcionalidades comunes de web2py durante el desarrollo
+## Funcionalidades comunes de web2py durante el desarrollo
 
-Autor Original: Francisco Javier Sucre González
+### Autor Original: Francisco Javier Sucre González
